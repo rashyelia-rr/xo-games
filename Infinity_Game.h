@@ -1,7 +1,6 @@
 #pragma once
 #include "BoardGame_Framework.h"
-#include <deque>
-#include <utility>
+#include<bits/stdc++.h>
 
 using namespace std;
 
