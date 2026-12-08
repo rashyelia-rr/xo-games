@@ -139,14 +139,18 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Infinity_Game.cpp" />
     <ClCompile Include="main.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
     </ClCompile>
+    <ClCompile Include="Numerical_TicTacToe.cpp" />
     <ClCompile Include="xo13.cpp" />
     <ClCompile Include="XO_Game.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="BoardGame_Framework.h" />
+    <ClInclude Include="Infinity_Game.h" />
+    <ClInclude Include="Numerical_TicTacToe.h" />
     <ClInclude Include="xo13.h" />
     <ClInclude Include="XO_Game.h" />
   </ItemGroup>
