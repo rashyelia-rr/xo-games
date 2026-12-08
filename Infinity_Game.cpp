@@ -13,15 +13,24 @@ bool inf_board::update_board(const bgf::Move<char>& m) {
         return false;
     }
 
-    if (q.size() == 6) {
+    board[r][c] = s;
+    q.push_back({r, c});
+    n_moves++;
+
+    bool won = false;
+    for (int i = 0; i < 3; ++i) {
+        if (board[i][0] == s && board[i][1] == s && board[i][2] == s) won = true;
+        if (board[0][i] == s && board[1][i] == s && board[2][i] == s) won = true;
+    }
+    if (board[0][0] == s && board[1][1] == s && board[2][2] == s) won = true;
+    if (board[0][2] == s && board[1][1] == s && board[2][0] == s) won = true;
+
+    if (!won && q.size() > 6) {
         auto old = q.front();
         q.pop_front();
         board[old.first][old.second] = '.';
     }
 
-    board[r][c] = s;
-    q.push_back({r, c});
-    n_moves++;
     return true;
 }
 
@@ -66,7 +75,7 @@ array<shared_ptr<bgf::Player<char>>, 2> inf_ui::setup_players() {
         string nm = prompt_player_name(lbl);
         bgf::PlayerType tp = prompt_player_type(lbl);
 
-        if (tp == bgf::PlayerType::RANDOM || tp == bgf::PlayerType::AI) {
+        if (tp == bgf::PlayerType::RANDOM ) {
             ps[i] = make_shared<bgf::RandomPlayer<char>>(nm, syms[i]);
         } else {
             ps[i] = make_shared<bgf::Player<char>>(nm, syms[i], bgf::PlayerType::HUMAN);

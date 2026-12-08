@@ -1,6 +1,10 @@
 #pragma once
 #include "BoardGame_Framework.h"
-#include<bits/stdc++.h>
+#include <array>
+#include <deque>
+#include <vector>
+#include <memory>
+#include <optional>
 
 using namespace std;
 
