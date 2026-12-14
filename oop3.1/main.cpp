@@ -1,5 +1,6 @@
 ﻿#include "BoardGame_Framework.h"
 #include "XO_Game.h"
+#include "Misere_TicTacToe.h"
 #include "xo13.h"
 #include "Numerical_TicTacToe.h"
 #include "Infinity_Game.h"
@@ -19,6 +20,15 @@ void play_xo13() {
     game.run();
 }
 
+void play_Misere() {
+    auto ui = std::make_shared<XOmisereConsoleUI>();
+    auto board = std::make_shared<XOmisereBoard>();
+    auto players = ui->setup_players();
+
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
 void play_numerical(){
     auto ui = std::make_shared<NumericalConsoleUI>();
     auto board = std::make_shared<NumericalBoard>();
@@ -62,6 +72,7 @@ int main() {
             << "3. Infinity Tic-Tac-Toe\n"
 			<< "4. Sus Game\n"
             << "5. Four in a Row\n"
+            << "6. Misere Tic-Tac-Toe\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -97,6 +108,9 @@ int main() {
         case 5:
             play_four_in_a_row();
             break;
+
+        case 6:
+            play_Misere();
 
         default:
             std::cout << "Invalid choice. Try again.\n";
