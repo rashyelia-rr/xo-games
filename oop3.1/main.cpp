@@ -5,6 +5,7 @@
 #include "Infinity_Game.h"
 #include "sus.h"
 #include"four_in_a_row.h"
+#include "5x5_TicTacToe.h"
 #include <iostream>
 #include <memory>
 #include <limits>
@@ -52,6 +53,18 @@ void play_four_in_a_row() {
 	game.run();
 }
 
+void play_5x5(){
+
+    auto ui = std::make_shared<FiveByFiveConsoleUI>();
+    auto board = std::make_shared<FiveByFiveBoard>();
+    auto players = ui->setup_players();
+
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -62,6 +75,7 @@ int main() {
             << "3. Infinity Tic-Tac-Toe\n"
 			<< "4. Sus Game\n"
             << "5. Four in a Row\n"
+            << "6. 5x5 Tic-Tac-Toe\n."
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -96,6 +110,10 @@ int main() {
 
         case 5:
             play_four_in_a_row();
+            break;
+
+        case 6:
+            play_5x5();
             break;
 
         default:
