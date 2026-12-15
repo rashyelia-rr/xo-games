@@ -91,7 +91,7 @@ bool XOdiamondBoard::is_win(const bgf::Player<char>& player) const {
 
 
 bool XOdiamondBoard::is_draw(const bgf::Player<char>& player) const {
-    return n_moves == 25 && !is_win;
+    return n_moves == 25 && !is_win();
 }
 
 std::vector<bgf::Move<char>> XOdiamondBoard::get_valid_moves(char symbol) const {
