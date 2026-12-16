@@ -135,6 +135,79 @@ std::vector<bgf::Move<char>> FiveByFiveBoard::get_valid_moves(char symbol) const
     return moves;
 }
 
+// ==================== MinimaxPlayer ====================                               
+
+FiveByFiveMinimaxPlayer::FiveByFiveMinimaxPlayer(std::string name, char symbol)
+    : bgf::Player<char>(std::move(name), symbol, bgf::PlayerType::AI) {
+}
+
+char FiveByFiveMinimaxPlayer::opponent_symbol() const {
+    return (this->symbol == 'X') ? 'O' : 'X';
+}
+
+
+int FiveByFiveMinimaxPlayer::minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing) const {
+    bgf::Player<char> self_probe(this->name, this->symbol, bgf::PlayerType::AI);
+    bgf::Player<char> opp_probe("Opponent", opponent_symbol(), bgf::PlayerType::HUMAN);
+
+    if (sim_board.is_win(self_probe)) return 50 - depth;
+    if (sim_board.is_win(opp_probe)) return depth - 50;
+    if (sim_board.is_draw(self_probe)) return 0;
+    if (depth==4){
+        const FiveByFiveBoard* board=dynamic_cast<const FiveByFiveBoard*>(&sim_board);
+        if(board==nullptr){
+            return 0;
+        }
+           return board->count_sequences(this->symbol) - board->count_sequences(opponent_symbol());
+    }
+
+    if (is_maximizing) {
+        int best_score = std::numeric_limits<int>::min();
+        for (const auto& move : sim_board.get_valid_moves(this->symbol)) {
+            sim_board.update_board(move);
+            best_score = std::max(best_score, minimax(sim_board, depth + 1, false));
+            sim_board.undo_move(move);
+        }
+        return best_score;
+    }
+    else {
+        int best_score = std::numeric_limits<int>::max();
+        for (const auto& move : sim_board.get_valid_moves(opponent_symbol())) {
+            sim_board.update_board(move);
+            best_score = std::min(best_score, minimax(sim_board, depth + 1, true));
+            sim_board.undo_move(move);
+        }
+        return best_score;
+    }
+}
+
+std::optional<bgf::Move<char>> FiveByFiveMinimaxPlayer::choose_move() {
+    const bgf::Board<char>* board = this->get_board_ptr();
+    if (!board) return std::nullopt;
+
+    std::unique_ptr<bgf::Board<char>> sim_board = board->clone();
+    if (!sim_board) return std::nullopt;
+
+    std::vector<bgf::Move<char>> candidates = sim_board->get_valid_moves(this->symbol);
+    if (candidates.empty()) return std::nullopt;
+
+    int best_score = std::numeric_limits<int>::min();
+    std::optional<bgf::Move<char>> best_move = std::nullopt;
+
+    for (const auto& move : candidates) {
+        sim_board->update_board(move);
+        int score = minimax(*sim_board, 0, false);
+        sim_board->undo_move(move);
+
+        if (score > best_score) {
+            best_score = score;
+            best_move = move;
+        }
+    }
+
+    return best_move;
+}
+
 // ==================== ConsoleUI ====================
 FiveByFiveConsoleUI::FiveByFiveConsoleUI()
     : bgf::ConsoleUI<char>(3) {
@@ -148,6 +221,8 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> FiveByFiveConsoleUI::setup_pla
         switch (type) {
         case bgf::PlayerType::RANDOM:
             return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
+        case bgf::PlayerType::AI:                                               
+            return std::make_shared<FiveByFiveMinimaxPlayer>(name, symbol);
         case bgf::PlayerType::HUMAN:
         default:
             return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
