@@ -17,8 +17,6 @@ private:
     bool is_valid_word(const std::string& word)const;
     
 
-
-
 public:
     wordBoard();
 
@@ -31,6 +29,17 @@ public:
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 
 };
+
+class wordMinimaxPlayer : public bgf::Player<char> {                                       
+private:
+    char opponent_symbol() const;
+    int minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing) const;
+
+public:
+    wordMinimaxPlayer(std::string name, char symbol);
+
+    std::optional<bgf::Move<char>> choose_move() override;
+};                                               
 
 class wordConsoleUI : public bgf::ConsoleUI<char> {
 public:
