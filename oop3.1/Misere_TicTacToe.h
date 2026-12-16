@@ -19,9 +19,23 @@ public:
     bool is_win(const bgf::Player<char>& player) const override;
     bool is_draw(const bgf::Player<char>& player) const override;
     bool is_lose(const bgf::Player<char>& player) const override;
+    bool undo_move(const bgf::Move<char>& move) override;
 
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
+    std::unique_ptr<bgf::Board<char>> clone() const override;
    };
+
+class XOmisereMinimaxPlayer : public bgf::Player<char> {
+private:
+    char opponent_symbol() const;
+
+    int minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing) const;
+
+public:
+    XOmisereMinimaxPlayer(std::string name, char symbol);
+
+    std::optional<bgf::Move<char>> choose_move() override;
+};
 
 class XOmisereConsoleUI : public bgf::ConsoleUI<char> {
 public:
