@@ -1,10 +1,10 @@
-#include "G7_Game.h"
+#include "G8_Game.h"
 
 using namespace std;
 
 int main() {
-    auto ui = make_shared<g7_ui>();
-    auto b = make_shared<g7_board>();
+    auto ui = make_shared<g8_ui>();
+    auto b = make_shared<g8_board>();
     auto ps = ui->setup_players();
 
     bgf::GameEngine<char> eng(b, ps, ui);
